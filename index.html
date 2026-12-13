@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Álbum da Formatura</title>
+  <meta name="claude:search" content="Página para convidados de uma formatura tirarem fotos e enviarem ao álbum colaborativo. A pessoa informa o nome, fotografa, escolhe as fotos e envia. Visual creme e dourado com moldura dupla e letra serifada itálica, como um convite. Também chamado de álbum de fotos colaborativo ou mural de fotos do evento.">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="description" content="Tire fotos e cole direto no álbum da formatura.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="banner-demo hidden" id="banner-demo">Modo demonstração · as fotos ficam só neste aparelho</div>
+
+  <!-- INÍCIO -->
+  <main class="tela on" id="t-inicio">
+    <div class="moldura folha-inicio">
+      <i class="canto"></i><i class="canto"></i><i class="canto"></i><i class="canto"></i>
+      <div class="heroi">
+        <div class="capelo" data-i="capelo"></div>
+        <div class="barra-topo"><span class="selo-ouro">Álbum da formatura</span></div>
+        <h1 class="gigante" id="ev-nomes" style="margin-top:16px">—</h1>
+        <div class="info" id="ev-sub"></div>
+        <div class="divisor"><i></i></div>
+        <p class="frase">Tire a foto e cole<br>no nosso álbum.</p>
+        <button class="pilula nome-btn hidden" id="btn-trocar-nome" data-i="editar"><span id="quem-nome"></span></button>
+      </div>
+
+      <button class="figurinha pendentes hidden" id="btn-pendentes">
+        <span class="corpo"><img alt="" id="pend-img"><span id="pend-txt"></span><span data-i="avancar"></span></span>
+      </button>
+
+      <div class="acoes-heroi">
+        <button class="btn btn-tinta btn-lg btn-block" id="btn-camera"><span data-i="camera"></span>Tirar fotos</button>
+        <button class="btn btn-linha btn-lg btn-block" id="btn-galeria">Enviar da galeria</button>
+        <button class="btn btn-linha btn-lg btn-block" id="btn-album"><span data-i="olho"></span>Ver o álbum</button>
+      </div>
+
+      <div class="passos">
+        <div class="passo"><span class="n">01</span><span class="ic" data-i="camera"></span><span><b>Tire</b><small>Quantas fotos quiser, direto pelo app</small></span></div>
+        <div class="passo"><span class="n">02</span><span class="ic" data-i="selecionar"></span><span><b>Escolha</b><small>Marque só as que ficaram boas</small></span></div>
+        <div class="passo"><span class="n">03</span><span class="ic" data-i="enviar"></span><span><b>Cole no álbum</b><small><span id="ev-convite"></span></small></span></div>
+      </div>
+
+      <div class="rodape-folha">
+        <div class="placar"><span class="num" id="n-enviadas">0</span><span class="rot" id="rot-enviadas">fotos suas no álbum</span></div>
+        <div class="divisor" style="margin-bottom:0"><i></i></div>
+        <div class="selo-ouro" style="margin-top:18px;font-size:10px">✦ Obrigada por fazer parte! ✦</div>
+        <div><a class="link hidden" id="link-admin" href="admin.html" style="display:inline-block;margin-top:18px;font-size:13px;color:var(--suave)">Teste: abrir o painel das formandas →</a></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CÂMERA -->
+  <section class="tela" id="t-camera" aria-label="Câmera">
+    <video id="video" playsinline autoplay muted></video>
+    <div class="flash" id="flash"></div>
+    <div class="cam-topo">
+      <button class="icon-btn" id="cam-fechar" aria-label="Fechar câmera" data-i="fechar"></button>
+      <div class="cam-cont" id="cam-cont">Toque para fotografar</div>
+      <button class="icon-btn" id="cam-virar" aria-label="Trocar câmera" data-i="virar"></button>
+    </div>
+    <div class="cam-base">
+      <button class="ultima" id="cam-ultima" aria-label="Ver fotos tiradas"></button>
+      <button class="disparador" id="disparador" aria-label="Tirar foto"></button>
+      <button class="btn btn-tinta concluir" id="cam-ok">Pronto</button>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section class="tela" id="t-revisao">
+    <div class="rev-topo">
+      <button class="icon-btn" id="rev-voltar" aria-label="Voltar" data-i="voltar"></button>
+      <div>
+        <h2>Suas fotos</h2>
+        <p>Toque para escolher quais vão pro álbum</p>
+      </div>
+      <button class="pilula tudo" id="rev-tudo">Desmarcar</button>
+    </div>
+    <div class="grade-rev" id="grade-rev"></div>
+    <div class="barra-envio">
+      <button class="btn btn-tinta btn-lg btn-block" id="btn-enviar">Enviar fotos</button>
+    </div>
+  </section>
+
+  <!-- ENVIANDO -->
+  <section class="tela" id="t-envio">
+    <div class="rotulo" style="text-align:center">Colando no álbum…</div>
+    <div class="contador num" id="anel-num">0<small>/0</small></div>
+    <div class="barra-prog"><i id="barra-prog"></i></div>
+    <h2>Enviando suas fotos</h2>
+    <p>Mantenha esta tela aberta por alguns instantes.</p>
+  </section>
+
+  <!-- FIM -->
+  <section class="tela" id="t-fim">
+    <div class="figurinha colada"><span class="corpo"><img alt="" id="fim-img"></span><span class="carimbo" data-i="check"></span></div>
+    <h2 id="fim-titulo">Valeu!</h2>
+    <p id="fim-texto"></p>
+    <div class="acoes">
+      <button class="btn btn-tinta btn-lg btn-block" id="fim-mais"><span data-i="camera"></span>Tirar mais fotos</button>
+      <button class="btn btn-linha btn-lg btn-block" id="fim-album"><span data-i="olho"></span>Ver no álbum</button>
+      <button class="link" id="fim-inicio" style="justify-self:center;margin-top:4px;color:var(--suave)">Voltar ao início</button>
+    </div>
+  </section>
+  <!-- ÁLBUM (só visualização) -->
+  <section class="tela" id="t-album">
+    <div class="rev-topo">
+      <button class="icon-btn" id="album-voltar" aria-label="Voltar" data-i="voltar"></button>
+      <div>
+        <h2>O álbum</h2>
+        <p id="album-resumo">Carregando fotos…</p>
+      </div>
+    </div>
+    <div class="album-seg">
+      <div class="seg" id="album-seg">
+        <button data-v="todas" class="on">Todas <span id="seg-todas"></span></button>
+        <button data-v="minhas">Minhas fotos <span id="seg-minhas"></span></button>
+      </div>
+    </div>
+    <div class="galeria album-galeria" id="album-grade"></div>
+    <div class="vazio hidden" id="album-vazio">
+      <div class="moldura-vazia"><span>01</span></div>
+      <h3 id="album-vazio-titulo">O álbum está esperando</h3>
+      <p id="album-vazio-texto">Seja a primeira pessoa a registrar um momento da festa.</p>
+    </div>
+    <div class="barra-envio">
+      <button class="btn btn-tinta btn-lg btn-block" id="album-tirar"><span data-i="camera"></span>Adicionar fotos</button>
+    </div>
+  </section>
+
+  <!-- VISUALIZADOR (sem baixar nem excluir) -->
+  <div class="lightbox protegida" id="lb">
+    <div class="lb-topo">
+      <div class="quem"><b id="lb-autor"></b><span id="lb-hora"></span></div>
+      <div class="acoes"><button class="icon-btn" id="lb-fechar" aria-label="Fechar" data-i="fechar"></button></div>
+    </div>
+    <div class="lb-palco">
+      <img id="lb-img" alt="" draggable="false">
+      <button class="icon-btn lb-nav ant" id="lb-ant" aria-label="Anterior" data-i="voltar"></button>
+      <button class="icon-btn lb-nav prox" id="lb-prox" aria-label="Próxima" data-i="avancar"></button>
+    </div>
+    <div class="lb-base" id="lb-pos"></div>
+  </div>
+
+  <canvas id="confete"></canvas>
+
+  <!-- NOME -->
+  <div class="veu" id="veu-nome">
+    <form class="folha" id="form-nome" autocomplete="on">
+      <span class="selo-ouro">Antes de começar</span>
+      <h2>Como você se chama?</h2>
+      <p>Seu nome vai junto das fotos no álbum, para as formandas saberem quem registrou cada momento.</p>
+      <input class="campo" id="campo-nome" name="name" maxlength="40" placeholder="Ex.: Tia Márcia" autocomplete="given-name" required>
+      <div style="height:22px"></div>
+      <button class="btn btn-tinta btn-lg btn-block" type="submit">Continuar</button>
+    </form>
+  </div>
+
+  <input type="file" id="in-camera" accept="image/*" capture="environment" class="hidden">
+  <input type="file" id="in-galeria" accept="image/*" multiple class="hidden">
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/convidado.js"></script>
+</body>
+</html>

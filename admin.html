@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Álbum · Administração</title>
+  <meta name="claude:search" content="Painel das formandas para ver as fotos enviadas pelos convidados, filtrar por pessoa e exportar em .zip ou para o Google Drive. Mostra as fotos em cartões brancos sobre fundo creme, com cartaz de QR Code para imprimir.">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+
+  <!-- LOGIN -->
+  <section id="login" class="hidden">
+    <div class="moldura cartao-login"><i class="canto"></i><i class="canto"></i><i class="canto"></i><i class="canto"></i>
+      <div class="corpo">
+        <span class="selo-ouro">Acesso das formandas</span>
+        <div class="capelo" data-i="capelo" style="width:50px;height:50px;margin:0 auto 14px"></div><h1 class="gigante">O álbum</h1>
+        <div class="sub">Entre para ver, baixar e organizar as fotos.</div>
+        <form id="form-login">
+          <div><label class="rotulo" for="l-email">E-mail</label><input class="campo" id="l-email" type="email" autocomplete="username" required></div>
+          <div><label class="rotulo" for="l-senha">Senha</label><input class="campo" id="l-senha" type="password" autocomplete="current-password" required></div>
+          <div class="erro" id="l-erro"></div>
+          <button class="btn btn-tinta btn-lg btn-block" type="submit">Entrar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <div id="painel" class="hidden">
+    <header class="cab">
+      <div class="cab-in">
+        <span class="selo-ouro ao-vivo"><i></i>Ao vivo</span>
+        <div class="cab-acoes">
+          <button class="pilula" id="b-qr" data-i="qr"><span class="rotulo-btn">QR Code</span></button>
+          <button class="pilula" id="b-atualizar" aria-label="Atualizar" data-i="atualizar"><span class="rotulo-btn">Atualizar</span></button>
+          <button class="pilula hidden" id="b-sair" aria-label="Sair" data-i="sair"><span class="rotulo-btn">Sair</span></button>
+          <button class="btn btn-tinta btn-sm" id="b-exportar"><span data-i="baixar"></span>Exportar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="miolo">
+      <div class="heroi-adm">
+        <div>
+          <span class="caps">Álbum da formatura</span>
+          <h1 class="gigante" id="cab-nomes">—</h1>
+          <div class="sub" id="demo-aviso"></div>
+          <a class="link hidden" id="link-convidado" href="index.html" style="display:inline-block;margin-top:10px;font-size:13px;color:var(--suave)">← Voltar à página dos convidados</a>
+        </div>
+        <div class="numeros">
+          <div class="figurinha"><div class="corpo"><b id="n-fotos">0</b><span>fotos no álbum</span></div></div>
+          <div class="figurinha"><div class="corpo"><b id="n-pessoas">0</b><span>fotógrafos</span></div></div>
+        </div>
+      </div>
+
+      <div class="ferramentas">
+        <div class="chips" id="chips"></div>
+        <button class="pilula" id="b-selecionar" data-i="selecionar"><span>Selecionar</span></button>
+      </div>
+
+      <h2 id="titulo-filtro">Todas as <em>fotos</em></h2>
+      <div class="galeria" id="galeria"></div>
+      <div class="vazio hidden" id="vazio">
+        <div class="moldura-vazia"><span>01</span></div>
+        <h3>O álbum está esperando</h3>
+        <p>Assim que os convidados lerem o QR Code e enviarem fotos, elas aparecem aqui como figurinhas.</p>
+        <button class="btn btn-tinta" id="vazio-qr"><span data-i="qr"></span>Ver QR Code do álbum</button>
+      </div>
+    </main>
+
+    <div class="barra-sel" id="barra-sel">
+      <span class="cont"><b id="n-sel">0</b> selecionadas</span>
+      <button class="pilula" id="s-todas"><span>Todas</span></button>
+      <button class="btn btn-tinta btn-sm" id="s-exportar"><span class="rotulo-btn">Exportar</span><span data-i="baixar"></span></button>
+      <button class="icon-btn" id="s-excluir" aria-label="Excluir" data-i="lixo" style="color:var(--perigo);border-color:var(--perigo)"></button>
+      <button class="icon-btn" id="s-fechar" aria-label="Cancelar seleção" data-i="fechar"></button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lb">
+    <div class="lb-topo">
+      <div class="quem"><b id="lb-autor"></b><span id="lb-hora"></span></div>
+      <div class="acoes">
+        <button class="icon-btn" id="lb-baixar" aria-label="Baixar" data-i="baixar"></button>
+        <button class="icon-btn" id="lb-excluir" aria-label="Excluir" data-i="lixo"></button>
+        <button class="icon-btn" id="lb-fechar" aria-label="Fechar" data-i="fechar"></button>
+      </div>
+    </div>
+    <div class="lb-palco">
+      <img id="lb-img" alt="">
+      <button class="icon-btn lb-nav ant" id="lb-ant" aria-label="Anterior" data-i="voltar"></button>
+      <button class="icon-btn lb-nav prox" id="lb-prox" aria-label="Próxima" data-i="avancar"></button>
+    </div>
+    <div class="lb-base" id="lb-pos"></div>
+  </div>
+
+  <!-- EXPORTAR -->
+  <div class="veu" id="veu-exp">
+    <div class="folha">
+            <span class="selo-ouro">Exportar</span>
+      <h2 id="exp-titulo">Levar as fotos</h2>
+      <p id="exp-desc"></p>
+
+      <div class="seg" id="exp-escopo">
+        <button data-v="sel">Selecionadas</button>
+        <button data-v="filtro">Desta pessoa</button>
+        <button data-v="todas" class="on">Todas</button>
+      </div>
+
+      <div class="opcoes">
+        <button class="opcao on" data-dest="zip" data-i="zip"><b>Baixar</b><span>Arquivo .zip no aparelho</span></button>
+        <button class="opcao" data-dest="drive" data-i="drive"><b>Google Drive</b><span>Cria o álbum numa pasta</span></button>
+      </div>
+
+      <label class="rotulo" for="exp-nome">Nome do álbum</label>
+      <input class="campo" id="exp-nome" maxlength="80">
+      <label class="alternar">
+        <input type="checkbox" id="exp-pastas" checked><span class="trilho"></span>
+        <span>Separar em pastas por pessoa<small>Uma pasta com as fotos de cada convidado</small></span>
+      </label>
+
+      <div class="aviso hidden" id="exp-aviso"></div>
+      <div class="progresso hidden" id="exp-prog"><i></i></div>
+      <div class="estado" id="exp-estado"></div>
+      <div style="height:12px"></div>
+      <div class="linha-botoes">
+        <button class="btn btn-linha btn-lg" id="exp-cancelar">Fechar</button>
+        <button class="btn btn-tinta btn-lg" id="exp-ir">Baixar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="veu" id="veu-qr">
+    <div class="folha">
+            <span class="selo-ouro">Para as mesas da festa</span>
+      <h2>QR Code do álbum</h2>
+      <p>Quem ler este código abre a página para tirar e enviar fotos. Imprima o cartão e espalhe pelas mesas.</p>
+      <div class="qr-previa"><img id="qr-img" alt="Cartão com QR Code"></div>
+      <div class="url-convidado">
+        <input class="campo" id="qr-url" readonly>
+        <button class="btn btn-linha" id="qr-copiar" aria-label="Copiar link" data-i="copiar"></button>
+      </div>
+      <div class="linha-botoes">
+        <button class="btn btn-linha btn-lg" id="qr-png">Baixar PNG</button>
+        <button class="btn btn-tinta btn-lg" id="qr-imprimir"><span data-i="imprimir"></span>Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMAR -->
+  <div class="veu" id="veu-conf">
+    <div class="folha">
+            <h2 id="conf-titulo">Excluir fotos?</h2>
+      <p id="conf-texto"></p>
+      <div class="linha-botoes">
+        <button class="btn btn-linha btn-lg" id="conf-nao">Cancelar</button>
+        <button class="btn btn-perigo btn-lg" id="conf-sim">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="area-impressao"><img id="impressao-img" alt=""></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/icones.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
